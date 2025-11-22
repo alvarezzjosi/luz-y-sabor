@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 375 375"
+     width="500"
+     height="500"
+     role="img"
+     aria-labelledby="nextlabBadgeTitle">
+  <title id="nextlabBadgeTitle">NextLab badge</title>
+
+  <defs>
+    <!-- Degradado de fondo -->
+    <linearGradient id="nlGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"   stop-color="#050518"/>
+      <stop offset="0.55" stop-color="#171a5a"/>
+      <stop offset="1"   stop-color="#3434ff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Círculo de fondo -->
+  <circle
+    cx="187.5"
+    cy="187.5"
+    r="187.5"
+    fill="url(#nlGradient)" />
+
+  <!-- Borde -->
+  <circle
+    cx="187.5"
+    cy="187.5"
+    r="172"
+    fill="none"
+    stroke="#5170ff"
+    stroke-width="12" />
+
+  <!-- Letras "NL" en blanco (mismas paths que tu SVG) -->
+  <g fill="#ffffff">
+    <g transform="translate(77.542968, 237.593363)">
+      <path d="M 96.640625 -22.625 L 96.640625 -113.921875 L 122.484375 -113.921875 L 122.484375 0 L 71.59375 0 L 42.828125 -91.296875 L 35.546875 -91.296875 L 35.546875 0 L 9.703125 0 L 9.703125 -113.921875 L 60.59375 -113.921875 L 89.359375 -22.625 Z M 96.640625 -22.625 " />
+    </g>
+    <g transform="translate(209.718741, 237.593363)">
+      <path d="M 82.40625 0 L 21.65625 1.609375 C 18.53125 1.722656 16.101562 0.890625 14.375 -0.890625 C 12.65625 -2.671875 11.796875 -5.066406 11.796875 -8.078125 L 11.796875 -113.921875 L 25.046875 -113.921875 L 25.046875 -9.703125 L 82.40625 -11.3125 Z M 82.40625 0 " />
+    </g>
+  </g>
+</svg>

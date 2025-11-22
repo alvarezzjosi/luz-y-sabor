@@ -1,0 +1,248 @@
+.footer {
+    background: linear-gradient(180deg, #fff5e8 0%, #ffffff 70%);
+    border-top: 1px solid rgba(44, 38, 34, 0.08);
+}
+
+/* bloque principal */
+.inner {
+    max-width: clamp(1100px, 92vw, 1500px);
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 52px) 20px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 1.1fr;
+    gap: clamp(20px, 4vw, 40px);
+
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.innerVisible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Columna marca */
+.brandCol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo {
+    height: 52px;
+    width: auto;
+}
+
+.tagline {
+    color: #5a4637;
+    line-height: 1.6;
+    max-width: 32ch;
+    margin-top: 4px;
+}
+
+/* Redes */
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 10px;
+    background: #f9e8d3;
+    color: #8b5e3b;
+    border: 1px solid rgba(44, 38, 34, 0.08);
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.socials a:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+}
+
+.socialIcon {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.colTitle {
+    margin: 0 0 10px;
+    font-weight: 800;
+    color: #2b1e15;
+    font-size: 0.98rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.list a {
+    color: #2b1e15;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.list a:hover {
+    text-decoration: underline;
+}
+
+.info {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.info div {
+    display: grid;
+    gap: 2px;
+}
+
+dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #7c6a57;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+dd {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #2b1e15;
+}
+
+dd a {
+    color: #2b1e15;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+dd a:hover {
+    text-decoration: underline;
+}
+
+/* franja inferior */
+.bottom {
+    border-top: 1px solid rgba(44, 38, 34, 0.08);
+    background: #ffffff;
+}
+
+.bottomInner {
+    max-width: clamp(1100px, 92vw, 1500px);
+    margin: 0 auto;
+    padding: 10px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: #7c6a57;
+    flex-wrap: wrap;
+}
+
+.madeBy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #7c6a57;
+    font-size: 0.9rem;
+}
+
+.madeByLabel {
+    opacity: 0.85;
+}
+
+.madeByLogo {
+    position: relative;
+    top: 1px;
+    right: 5px;
+    height: 28px;
+    width: auto;
+    display: block;
+    transition: filter .2s ease, transform 0.15s ease;
+}
+
+.madeByLink:hover .madeByLogo {
+  filter: brightness(.9);
+  transform: translateY(-1px);
+}
+
+
+/* botón arriba */
+.toTop {
+    appearance: none;
+    border: 1px solid rgba(44, 38, 34, 0.16);
+    background: #fffef9;
+    color: #2b1e15;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.toTop:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    filter: brightness(0.98);
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .brandCol {
+        align-items: center;
+    }
+
+    .tagline {
+        max-width: 100%;
+    }
+
+    .socials {
+        justify-content: center;
+    }
+
+    .info div {
+        justify-items: center;
+    }
+
+    .bottomInner {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .inner {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}

@@ -1,0 +1,107 @@
+.section {
+  background: #fffefb;            /* claro, distinto al menú pero armonioso */
+  padding-block: clamp(56px, 11svh, 128px);
+  border-top: 1px solid rgba(44,38,34,.06);
+}
+
+.wrap {
+  max-width: clamp(1100px, 92vw, 1500px);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.head { text-align: center; margin-bottom: clamp(24px, 4vw, 40px); }
+
+.kicker {
+  display: inline-block;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8b5e3b;
+  background: #f9e8d3;
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin: 6px 0 6px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 800;
+  color: #2b1e15;
+  line-height: 1.15;
+  font-family: Fraunces, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.lead {
+  color: #5a4637;
+  font-size: clamp(16px, 1.6vw, 18px);
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 3vw, 28px);
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(44,38,34,.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.06);
+  padding: 18px 18px 20px;
+
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.cardVisible { opacity: 1; transform: translateY(0); }
+
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 800;
+  color: #2b1e15;
+  background: linear-gradient(135deg, #f3e1c9, #e6c89a);
+  box-shadow: inset 0 0 0 2px rgba(44,38,34,.06);
+}
+
+.meta { display: grid; line-height: 1.1; }
+.name { color: #2b1e15; }
+.tag { color: #7c6a57; font-size: .9rem; }
+
+.stars { display: inline-flex; gap: 2px; }
+.star { width: 16px; height: 16px; fill: #d6a76d; }
+
+.text {
+  color: #46382c;
+  line-height: 1.6;
+  font-size: .98rem;
+}
+
+/* Responsive */
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Accesibilidad: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card, .cardVisible { transition: none !important; transform: none !important; opacity: 1 !important; }
+}

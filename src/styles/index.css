@@ -1,0 +1,42 @@
+/* Reemplazar usos de 100vh con la variable --vh calculada */
+.full-height,
+.hero,
+.app-root {
+  /* en vez de height: 100vh; */
+  height: calc(var(--vh, 1vh) * 100);
+  /* si preferís mínimo: min-height: calc(var(--vh,1vh)*100); */
+}
+
+/* seguridad para html/body */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* footer safe area (evita solapamiento con notch / barra inferior) */
+footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Cambia el bottom del badge para usar la variable dinámica */
+.NextLabBadge_wrapper /* si tu wrapper usa otra clase, pon la exacta */
+{
+  right: 22px;
+  bottom: var(--page-bottom, 22px);
+}
+
+/* Ejemplo general para fixed en bottom */
+.fixed-bottom {
+  bottom: calc(var(--page-bottom, 22px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Si tienes reglas que forzan 100vh en contenedores, actualizalas también */
+
+* {
+  scroll-behavior: smooth;
+}
+/* Ajusta 80px a la altura de tu header */
+section[id] {
+  scroll-margin-top: 64px;
+}

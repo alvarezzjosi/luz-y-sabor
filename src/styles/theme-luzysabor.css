@@ -1,0 +1,12 @@
+:root{
+  /* Paleta café/beige de la demo */
+  --brand-bg:#F7F3EE;        /* fondo crema */
+  --brand-surface:#E9DFD3;   /* superficies */
+  --brand-text:#2C2622;      /* texto cacao */
+  --brand-primary:#5A3E2B;   /* espresso (botones) */
+  --brand-accent:#B9855E;    /* caramelo */
+
+  --white:#FFFFFF;
+  --radius:12px;
+  --shadow:0 6px 22px rgba(44,38,34,.12);
+}

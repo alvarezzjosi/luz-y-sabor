@@ -1,0 +1,219 @@
+/* Variables de marca (ajusta si ya las definiste globalmente) */
+:root {
+  --brand-primary: #d6a76d;
+  --brand-text: #2c2622;
+  --white: #ffffff;
+}
+
+/* Contenedor principal del header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* un poco mayor para asegurar que quede sobre todo */
+  background: #fff4e6cc; /* con leve transparencia para ver transición */
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(44, 38, 34, 0.08);
+  --header-h: 64px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* efecto suave al scrollear */
+.header.scrolled {
+  background-color: #fff4e6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+
+/* Layout interno */
+.wrap {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: min(1280px, 92vw);
+  margin: 0 auto;
+  padding-inline: 12px;
+}
+
+/* Marca (logo) */
+.brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo {
+  width: auto;
+  height: 64px;
+}
+
+/* Contenedor derecho (nav + cta + menú) */
+.rightSide {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Navegación desktop */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.link {
+  color: rgba(44, 38, 34, 0.7);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  color: var(--brand-text);
+}
+
+/* Botón principal del header (desktop) */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand-primary);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-right: 4px;
+  box-shadow: 0 4px 12px rgba(90, 62, 43, 0.25);
+  transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.cta img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.cta:hover {
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(90, 62, 43, 0.3);
+}
+
+.cta:active {
+  transform: translateY(0px);
+  box-shadow: 0 3px 8px rgba(90, 62, 43, 0.2);
+}
+
+/* Botón hamburguesa (oculto en desktop) */
+.menuButton {
+  display: none;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--brand-text);
+  cursor: pointer;
+}
+
+.menuButton:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.menuIcon {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+/* Panel móvil (overlay bajo el header) */
+.mobilePanel {
+  position: fixed;
+  inset: calc(var(--header-h)) 0 auto 0; /* top = altura header */
+  top: var(--header-h);
+  background: #fff9f0;
+  border-bottom: 1px solid rgba(44, 38, 34, 0.08);
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  z-index: 45;
+  padding: 16px 16px 20px;
+}
+
+.mobilePanel.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileNav {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.mobileNav a {
+  text-decoration: none;
+  color: var(--brand-text);
+  font-weight: 600;
+  padding: 10px 6px;
+  border-radius: 8px;
+}
+
+.mobileNav a:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.mobileCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--brand-primary);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(90, 62, 43, 0.25);
+}
+
+.mobileCta img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* --------- Responsive --------- */
+@media (max-width: 900px) {
+  /* Ocultar nav y CTA en el header; mostrar botón menú */
+  .nav {
+    display: none;
+  }
+  .cta {
+    display: none;
+  }
+  .menuButton {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: #ffe7cf;
+    border: 1px solid rgba(44, 38, 34, 0.1);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* Ajustes de layout para que logo y botón no se pisen */
+  .wrap {
+    padding-inline: 8px;
+  }
+  .logo {
+    height: 56px;
+  }
+}
+
+/* Versión responsive desktop suave */
+@media (max-width: 1000px) {
+  .nav { gap: 32px; }
+}

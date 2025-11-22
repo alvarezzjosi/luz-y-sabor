@@ -1,0 +1,29 @@
+# -----------------------------
+# 🌿 Node / Vite
+# -----------------------------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Local env
+*.local
+.env
+.env.*.local
+
+# Cache
+*.tsbuildinfo
+.cache/
+
+# -----------------------------
+# 📁 Editor
+# -----------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store

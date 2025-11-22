@@ -1,0 +1,182 @@
+.section {
+  background: #fffdfa;
+  padding-block: clamp(56px, 11svh, 128px);
+  border-top: 1px solid rgba(44,38,34,.06);
+}
+
+.wrap {
+  max-width: clamp(1100px, 92vw, 1500px);
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+.head { text-align: center; margin-bottom: clamp(24px, 4vw, 40px); }
+
+.kicker {
+  display: inline-block;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #8b5e3b;
+  background: #f9e8d3;
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin: 6px 0 6px;
+  font-size: clamp(28px, 4.2vw, 40px);
+  font-weight: 800;
+  color: #2b1e15;
+  line-height: 1.15;
+  font-family: Fraunces, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.lead {
+  color: #5a4637;
+  font-size: clamp(16px, 1.6vw, 18px);
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+/* Info rápida */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 2.8vw, 18px);
+  margin-bottom: clamp(16px, 3.5vw, 28px);
+}
+
+.infoItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 15px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(44,38,34,.08);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.06);
+
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease;
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.itemVisible { opacity: 1; transform: translateY(0); }
+
+.icon {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d6a76d, #c39258);
+  color: #fff;
+}
+.icon svg { width: 18px; height: 18px;  }
+
+.itemText {
+    display: grid;
+    gap: 4px;
+}
+
+.infoTitle { margin: 0; color: #2b1e15; font-weight: 800; }
+.infoText  { color: #5a4637; font-size: .95rem; }
+.link { color: #2b1e15; text-decoration: none; font-weight: 700; }
+.link:hover { text-decoration: underline; }
+
+/* Form + mapa */
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(16px, 3vw, 28px);
+  align-items: stretch;
+}
+
+.form {
+    display: grid;
+    gap: 20px;
+}
+.form, .mapBox {
+  background: #fff;
+  border: 1px solid rgba(44,38,34,.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.06);
+  padding: clamp(16px, 3vw, 22px);
+
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.blockVisible { opacity: 1; transform: translateY(0); }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  color: #2b1e15;
+  font-size: .95rem;
+}
+.input, .textarea, .label select {
+  font: inherit;
+  color: #2b1e15;
+  background: #fffef9;
+  border: 1px solid rgba(44,38,34,.12);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.input:focus, .textarea:focus, .label select:focus {
+  border-color: #d6a76d;
+  box-shadow: 0 0 0 3px rgba(214,167,109,.25);
+}
+
+.actions {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.cta {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  background: #d6a76d;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(90,62,43,.28);
+  transition: filter .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+.cta:hover { filter: brightness(.96); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(90,62,43,.34); }
+.helper { color: #7c6a57; font-size: .9rem; }
+
+.mapBox { display: grid; gap: 10px; }
+.mapTitle { font-weight: 800; color: #2b1e15; }
+.mapBox iframe {
+  width: 100%; height: 360px; border: 0;
+  border-radius: 12px;
+  background: #f4e8d7;
+}
+
+/* Responsive */
+@media (max-width: 1060px) {
+  .infoGrid { grid-template-columns: repeat(2, 1fr); }
+  .grid { grid-template-columns: 1fr; }
+  .mapBox iframe { height: 320px; }
+}
+@media (max-width: 680px) {
+  .infoGrid { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+}
+
+/* A11y */
+@media (prefers-reduced-motion: reduce) {
+  .infoItem, .form, .mapBox { transition: none !important; transform: none !important; opacity: 1 !important; }
+}
