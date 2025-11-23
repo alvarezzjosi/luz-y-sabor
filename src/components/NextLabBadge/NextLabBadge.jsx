@@ -17,10 +17,13 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
   const [hideBadge, setHideBadge] = useState(false)
   const [minimized, setMinimized] = useState(false)
 
+  // 👇 nuevos estados
+  const [isHiding, setIsHiding] = useState(false)
+  const [isShowing, setIsShowing] = useState(false)
+
   const buttonRef = useRef(null)
   const panelRef = useRef(null)
 
-  // Slides del carrusel
   const slides = [
     {
       id: 'demo',
@@ -131,8 +134,16 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
   }
 
   const handleHideBadge = () => {
+    // 🔸 dispara animación de salida
+    setIsHiding(true)
     setOpen(false)
-    setMinimized(true)
+    setLabelOpen(false)
+
+    // cuando termina la animación, realmente lo minimizamos
+    setTimeout(() => {
+      setMinimized(true)
+      setIsHiding(false)
+    }, 220) // mismo tiempo que en el CSS
   }
 
   // Si está minimizada, mostramos solo el botoncito lateral
@@ -143,7 +154,12 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
       <button
         type="button"
         className={styles.restoreBadge}
-        onClick={() => setMinimized(false)}
+        onClick={() => {
+          // badge vuelve, con una pequeña animación de entrada
+          setMinimized(false)
+          setIsShowing(true)
+          setTimeout(() => setIsShowing(false), 220)
+        }}
         aria-label="Volver a mostrar el panel de NextLab"
       >
         <span className={styles.restoreBadgeInner} />
@@ -153,11 +169,12 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
 
   return (
     <div
-    className={`${styles.wrapper} ${
-      hideBadge ? styles.hiddenWrapper : ''
-    }`}
-  >
-
+      className={`${styles.wrapper} ${
+        hideBadge ? styles.hiddenWrapper : ''
+      } ${isHiding ? styles.wrapperMinimizing : ''} ${
+        isShowing ? styles.wrapperAppearing : ''
+      }`}
+    >
       {/* BOTÓN FLOTANTE */}
       <button
         ref={buttonRef}
@@ -173,8 +190,9 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
         }
       >
         <span
-          className={`${styles.label} ${labelOpen ? styles.labelVisible : styles.labelHidden
-            }`}
+          className={`${styles.label} ${
+            labelOpen ? styles.labelVisible : styles.labelHidden
+          }`}
           onTransitionEnd={(e) => {
             if (!labelOpen && e.propertyName === 'transform') {
               e.target.style.width = '0px'
@@ -200,8 +218,9 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
       <div
         ref={panelRef}
         id="nextlab-panel"
-        className={`${styles.panel} ${open ? styles.panelOpen : styles.panelClosed
-          }`}
+        className={`${styles.panel} ${
+          open ? styles.panelOpen : styles.panelClosed
+        }`}
         role="dialog"
         aria-modal="false"
       >
@@ -222,13 +241,13 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
           </button>
         </div>
 
-        {/* CARRUSEL DE TEXTO */}
         <div className={styles.slidesWrapper}>
           {slides.map((slide, index) => (
             <div
               key={slide.id}
-              className={`${styles.slide} ${index === activeSlide ? styles.slideActive : styles.slideInactive
-                }`}
+              className={`${styles.slide} ${
+                index === activeSlide ? styles.slideActive : styles.slideInactive
+              }`}
             >
               <h3 className={styles.slideTitle}>{slide.title}</h3>
               <p className={styles.slideBody}>{slide.body}</p>
@@ -240,8 +259,9 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
               <button
                 key={slide.id}
                 type="button"
-                className={`${styles.slideDot} ${index === activeSlide ? styles.slideDotActive : ''
-                  }`}
+                className={`${styles.slideDot} ${
+                  index === activeSlide ? styles.slideDotActive : ''
+                }`}
                 onClick={() => setActiveSlide(index)}
                 aria-label={`Ver: ${slide.title}`}
               />
@@ -268,7 +288,6 @@ export default function NextLabBadge({ pageType = 'landing page' }) {
           </a>
         </div>
 
-        {/* Botón para ocultar la badge (pero con opción de volver) */}
         <button
           type="button"
           className={styles.hideBadgeButton}

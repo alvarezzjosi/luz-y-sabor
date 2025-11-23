@@ -8,11 +8,18 @@
 }
 
 /* seguridad para html/body */
-html, body {
+html,
+body {
   height: 100%;
-  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
+
+html {
+  /* hace que el scroll reserve espacio fijo y no se superponga */
+  scrollbar-gutter: stable;
+  /* si querés ser más explícito: */
+}
+
 
 /* footer safe area (evita solapamiento con notch / barra inferior) */
 footer {
@@ -20,8 +27,10 @@ footer {
 }
 
 /* Cambia el bottom del badge para usar la variable dinámica */
-.NextLabBadge_wrapper /* si tu wrapper usa otra clase, pon la exacta */
-{
+.NextLabBadge_wrapper
+
+/* si tu wrapper usa otra clase, pon la exacta */
+  {
   right: 22px;
   bottom: var(--page-bottom, 22px);
 }
@@ -36,7 +45,21 @@ footer {
 * {
   scroll-behavior: smooth;
 }
+
 /* Ajusta 80px a la altura de tu header */
 section[id] {
   scroll-margin-top: 64px;
+}
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  html {
+    scrollbar-gutter: none;
+  }
+  
 }

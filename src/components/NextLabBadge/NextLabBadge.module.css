@@ -7,8 +7,31 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
+
+/* 🔸 cuando está ocultándose */
+.wrapperMinimizing {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+/* 🔸 cuando vuelve a aparecer */
+.wrapperAppearing {
+  animation: badgeIn 0.25s ease-out;
+}
+
+@keyframes badgeIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 
 
 /* Botón principal */
@@ -347,7 +370,21 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
+  /* ✨ animación al montarse */
+  animation: restoreIn 0.25s ease-out;
 }
+
+@keyframes restoreIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 
 .restoreBadgeInner {
   width: 4px;
