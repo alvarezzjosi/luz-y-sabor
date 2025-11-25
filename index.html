@@ -1,60 +1,63 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
 
-    <!-- Favicon (poné el archivo en /public si usás esta ruta) -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<head>
+  <meta charset="UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- SEO básico para DEMO -->
-    <title>Luz &amp; Sabor — Landing de demostración | NextLab</title>
+  <!-- MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta
-      name="description"
-      content="Landing de demostración creada por NextLab para mostrar cómo podría verse una página web profesional para cafeterías o emprendimientos gastronómicos como Luz & Sabor."
-    />
+  <!-- ❌ DEMO: no permitir indexación -->
+  <meta name="robots" content="noindex, nofollow" />
 
-    <!-- Evitar indexar: es una demo -->
-    <meta name="robots" content="noindex, nofollow" />
+  <!-- TÍTULO -->
+  <title>Luz & Sabor — Landing Demo de NextLab</title>
 
-    <!-- Open Graph (para compartir en redes) -->
-    <meta property="og:title" content="Luz &amp; Sabor — Landing Demo de NextLab" />
-    <meta
-      property="og:description"
-      content="Demostración de una landing page rápida, moderna y enfocada en conversión para cafeterías y pequeños emprendimientos."
-    />
-    <!-- Colocá una imagen en /public/og-image.jpg con 1200x630 aprox -->
-    <meta property="og:image" content="/og-image.jpg" />
-    <meta property="og:type" content="website" />
-    <!-- Cambiá esta URL por la de tu deploy en Vercel -->
-    <meta property="og:url" content="https://landing-lys.vercel.app/" />
+  <!-- DESCRIPCIÓN -->
+  <meta name="description"
+    content="Demostración de una landing page rápida, moderna y optimizada creada por NextLab. Luz & Sabor es un ejemplo ficticio para mostrar diseño, performance y experiencia móvil." />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Luz &amp; Sabor — Landing Demo de NextLab" />
-    <meta
-      name="twitter:description"
-      content="Demostración de una landing page moderna para emprendimientos gastronómicos, creada por NextLab."
-    />
-    <meta name="twitter:image" content="/og-image.jpg" />
+  <!-- CANONICAL -->
+  <link rel="canonical" href="https://landing-lys.vercel.app/" />
 
-    <!-- Fuentes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
+  <!-- OG (FACEBOOK / WHATSAPP / INSTAGRAM) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Luz & Sabor — Landing Demo de NextLab" />
+  <meta property="og:description"
+    content="Una demostración real de cómo se vería tu sitio web con NextLab: diseño, velocidad y experiencia mobile first." />
+  <meta property="og:image" content="https://landing-lys.vercel.app/og-image.jpg" />
+  <meta property="og:url" content="https://landing-lys.vercel.app/" />
+  <meta property="og:site_name" content="NextLab" />
 
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- TWITTER / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Luz & Sabor — Landing Demo de NextLab" />
+  <meta name="twitter:description"
+    content="Landing page demo creada por NextLab para mostrar diseño, velocidad y experiencia moderna." />
+  <meta name="twitter:image" content="https://landing-lys.vercel.app/og-image.jpg" />
+
+  <!-- COLOR BARRA NAVEGADOR -->
+  <meta name="theme-color" content="#f5ebe0" />
+
+  <!-- TIPOGRAFÍAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+    rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
