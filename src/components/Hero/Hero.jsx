@@ -16,7 +16,7 @@ export default function Hero() {
 
                     <div className={styles.actions}>
                         <a
-                            href="https://wa.me/595974893634?text=Hola!%20Quiero%20info%20sobre%20cajas%20de%20brunch"
+                            href="https://wa.me/595974893634"
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.btn}

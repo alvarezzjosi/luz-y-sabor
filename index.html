@@ -1,25 +1,60 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="src/assets/Luz (1).svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>landing-lys</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
-    rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
-    rel="stylesheet">
+    <!-- Favicon (poné el archivo en /public si usás esta ruta) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+    <!-- SEO básico para DEMO -->
+    <title>Luz &amp; Sabor — Landing de demostración | NextLab</title>
 
+    <meta
+      name="description"
+      content="Landing de demostración creada por NextLab para mostrar cómo podría verse una página web profesional para cafeterías o emprendimientos gastronómicos como Luz & Sabor."
+    />
+
+    <!-- Evitar indexar: es una demo -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Open Graph (para compartir en redes) -->
+    <meta property="og:title" content="Luz &amp; Sabor — Landing Demo de NextLab" />
+    <meta
+      property="og:description"
+      content="Demostración de una landing page rápida, moderna y enfocada en conversión para cafeterías y pequeños emprendimientos."
+    />
+    <!-- Colocá una imagen en /public/og-image.jpg con 1200x630 aprox -->
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:type" content="website" />
+    <!-- Cambiá esta URL por la de tu deploy en Vercel -->
+    <meta property="og:url" content="https://landing-lys.vercel.app/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luz &amp; Sabor — Landing Demo de NextLab" />
+    <meta
+      name="twitter:description"
+      content="Demostración de una landing page moderna para emprendimientos gastronómicos, creada por NextLab."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
