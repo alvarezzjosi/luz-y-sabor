@@ -30,7 +30,7 @@ export default function About() {
     <section
       id="sobre"
       ref={sectionRef}
-      className={`${styles.about} ${visible ? styles.show : ''}`}
+      className={`${styles.about}`}
     >
       <div className={styles.wave} aria-hidden>
         <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
@@ -38,7 +38,7 @@ export default function About() {
         </svg>
       </div>
 
-      <div className={styles.grid}>
+      <div className={`${styles.grid} ${visible ? styles.gridVisible : ''}`}>
         <div className={styles.card}>
           <p className={styles.kicker}>Nuestra cocina</p>
           <h2 className={styles.title}>

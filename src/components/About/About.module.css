@@ -21,7 +21,6 @@
 .wave svg { width: 100%; height: 100%; display: block; }
 .wave path { fill: currentColor; }
 
-/* Grid principal */
 .grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -31,9 +30,15 @@
   margin: 0 auto;
   padding-inline: 20px;
 
-  opacity: 0; transform: translateY(26px);
+  /* estado inicial: oculto / abajo */
+  opacity: 0;
+  transform: translateY(26px);
   will-change: transform, opacity;
-  animation: fadeUp .7s ease forwards .1s;
+}
+
+/* cuando entra al viewport */
+.gridVisible {
+  animation: fadeUp 0.7s ease forwards 0.1s;
 }
 
 @keyframes fadeUp {
@@ -117,14 +122,3 @@
   .media { order: 1; }
 }
 
-/* Aparece solo cuando entra al viewport */
-.about {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.show {
-  opacity: 1;
-  transform: translateY(0);
-}
