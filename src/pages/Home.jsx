@@ -8,6 +8,7 @@ import Contact from "../components/Contact/Contact.jsx"
 import Footer from "../components/Footer/Footer.jsx"
 import NextLabBadge from "../components/NextLabBadge/NextLabBadge.jsx"
 
+
 export default function Home() {
     return (
         <>
